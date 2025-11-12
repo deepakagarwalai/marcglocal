@@ -4,11 +4,19 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const inter = Inter({ 
+  subsets: ["latin"], 
+  variable: "--font-inter",
+  display: 'swap',
+  preload: true,
+});
+
 const poppins = Poppins({ 
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-poppins"
+  variable: "--font-poppins",
+  display: 'swap',
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -24,6 +32,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body className={`${inter.variable} ${poppins.variable} font-sans`}>
         <Header />
         <main>{children}</main>

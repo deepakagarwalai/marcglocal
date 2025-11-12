@@ -3,31 +3,32 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
   {
     title: "We Shape Decisions for the Better",
     subtitle: "MARC's experience, global reach, and state-of-the-art analytics mean that we are better able to deliver insights and advice that help today's companies grow their businesses.",
-    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1920&h=800&fit=crop",
+    image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1920&h=1080&fit=crop&q=85",
     cta: "Schedule Free Consulting"
   },
   {
     title: "Strategic Growth Consulting",
     subtitle: "Navigate your business growth with our dynamic skills and expertise in strategy, compliance, operations, and financial analytics.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=800&fit=crop",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop&q=85",
     cta: "Explore Services"
   },
   {
     title: "Global Market Intelligence",
     subtitle: "Providing information and insights to businesses and consumers in over 30 countries worldwide.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=800&fit=crop",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop&q=85",
     cta: "Learn More"
   },
   {
     title: "M&A Advisory Excellence",
     subtitle: "Expert guidance through mergers, acquisitions, and strategic partnerships for sustainable business growth.",
-    image: "https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1920&h=800&fit=crop",
+    image: "https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1920&h=1080&fit=crop&q=85",
     cta: "Contact Us"
   }
 ];
@@ -93,10 +94,14 @@ export default function Hero() {
           className="absolute inset-0"
         >
           <div className="absolute inset-0">
-            <img 
+            <Image
               src={slides[currentSlide].image}
               alt={slides[currentSlide].title}
-              className="w-full h-full object-cover"
+              fill
+              priority={currentSlide === 0}
+              quality={85}
+              sizes="100vw"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
           </div>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { Heart, Target, Lightbulb, Award } from "lucide-react";
 
 const values = [
@@ -72,12 +73,14 @@ export default function Values() {
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative h-[600px]"
           >
-            <img 
-              src="https://www.marcglocal.com/wp-content/uploads/2022/08/our-values-side-img-1.jpg" 
+            <Image
+              src="https://www.marcglocal.com/wp-content/uploads/2022/08/our-values-side-img-1.jpg"
               alt="Team collaboration"
-              className="rounded-2xl shadow-2xl"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="rounded-2xl shadow-2xl object-cover"
             />
             <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-green-500 rounded-full blur-3xl opacity-30"></div>
             <div className="absolute -top-8 -right-8 w-32 h-32 bg-green-700 rounded-full blur-3xl opacity-30"></div>
